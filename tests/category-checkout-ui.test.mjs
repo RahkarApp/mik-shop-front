@@ -101,6 +101,9 @@ test('customer failures distinguish stock, shipping, payment and uncertain order
 
 const Badge=component('components/shared/CartBadge.js',{'@/utils/format':format});
 const Choices=component('components/shared/CheckoutMethodChoices.js');
+const Categories=component('components/ui/categories/CategoriesA.js',{
+  '@/components/PreviewLink':props=>React.createElement('a',props,props.children),
+});
 test('cart badges render Persian quantities and disappear only for an empty cart',()=>{
   assert.equal(renderToStaticMarkup(React.createElement(Badge,{count:0})), '');
   const markup=renderToStaticMarkup(React.createElement(Badge,{count:3}));assert.match(markup,/>۳</);assert.match(markup,/aria-label="۳ کالا در سبد خرید"/);
@@ -123,6 +126,14 @@ test('category tree renders search, accessible parent expansion and no fake arro
   const Tree=component('components/shared/CategoryTree.js',{'@/utils/categories':{findCategoryPath,searchCategoryTree}});
   const markup=renderToStaticMarkup(React.createElement(Tree,{categories:buildCategoryTree(categoryRows),onSelect:()=>{}}));
   assert.match(markup,/type="search"/);assert.equal((markup.match(/aria-expanded=/g)||[]).length,1);assert.match(markup,/پوشاک/);
+});
+test('home categories render as an accessible horizontal strip with hidden scrollbar',()=>{
+  const categories=buildCategoryTree(categoryRows);
+  const markup=renderToStaticMarkup(React.createElement(Categories,{categories}));
+  assert.match(markup,/aria-label="دسته‌بندی‌های محبوب"/);
+  assert.match(markup,/category-strip/);assert.match(markup,/overflow-x-auto/);assert.match(markup,/scroll-smooth/);assert.match(markup,/snap-x/);
+  assert.equal((markup.match(/<a /g)||[]).length,categories.length);
+  assert.match(markup,/href="\/category\/clothes"/);assert.doesNotMatch(markup,/type="search"/);
 });
 
 function checkoutHarness({revokePayment=false,mismatchShipping=false,singleShipping=false} = {}) {

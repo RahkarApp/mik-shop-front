@@ -155,3 +155,14 @@ body.theme-dark {
 .hover-scrollbar:hover {
   scrollbar-color: #cbd5e1 transparent;
 }
+
+/* نوار افقی دسته‌بندی باید با swipe/scroll حرکت کند، بدون اینکه scrollbar جا بگیرد. */
+.category-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-strip::-webkit-scrollbar {
+  display: none;
+}

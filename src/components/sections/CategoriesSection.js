@@ -12,9 +12,9 @@ export default function CategoriesSection() {
 
   if (loading) {
     return (
-      <div className="w-full grid grid-cols-3 md:grid-cols-6 gap-4">
+      <div className="category-strip flex w-full gap-3 overflow-hidden px-2 py-2 md:gap-4 md:px-3" role="status" aria-label="در حال دریافت دسته‌بندی‌ها">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="h-32 bg-gray-100 animate-pulse rounded-full" />
+          <div key={i} className="h-12 min-w-36 shrink-0 animate-pulse rounded-full bg-gray-100 md:min-w-40" />
         ))}
       </div>
     );
@@ -25,8 +25,10 @@ export default function CategoriesSection() {
   }
 
   return (
-    <section className="w-full flex flex-col items-center gap-6">
-      <h2 className="text-xl md:text-2xl font-bold text-gray-800">دسته‌بندی‌های محبوب</h2>
+    <section className="w-full min-w-0 flex flex-col gap-4 md:gap-5">
+      <div className="px-2">
+        <h2 className="rounded-sm border-r-4 border-primary pr-3 text-xl font-bold text-gray-800 md:text-2xl">دسته‌بندی‌های محبوب</h2>
+      </div>
       <CategoriesRenderer categories={categories} />
     </section>
   );
